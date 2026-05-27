@@ -1,0 +1,13 @@
+month,average_popularity,average_temperature_c,average_rainfall_mm,average_sunshine_hours
+january,50.0,-0.05,2.17,4.57
+february,50.0,6.17,1.88,5.18
+march,50.0,7.45,1.45,7.65
+april,70.0,11.1,2.32,9.82
+may,70.0,15.38,2.63,11.93
+june,85.0,18.98,4.12,11.8
+july,85.0,21.9,2.25,13.15
+august,85.0,22.22,1.25,11.82
+september,70.0,16.77,4.43,8.47
+october,70.0,10.38,1.55,7.0
+november,50.0,3.13,0.92,5.1
+december,85.0,1.38,0.82,3.6

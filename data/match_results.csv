@@ -1,0 +1,6 @@
+name,region,match_score,motivation,airport_travel_time_minutes,avg_cost_per_night,interest_score,season_score,budget_score,company_score,mobility_score,travel_time_score,cost_score
+High Tatras,Presov Region,97.75,"High Tatras is a strong match because it fits Adventure, Nature & Wildlife, works for a mid-range budget, and suits friend group travel.",20,90,100.0,100,100,100,100,100,85
+Low Tatras,Banska Bystrica Region,97.0,"Low Tatras is a strong match because it fits Adventure, Nature & Wildlife, works for a mid-range budget, and suits friend group travel.",60,80,100.0,100,100,100,100,85,95
+Liptovska Mara,Zilina Region,94.75,"Liptovska Mara is a strong match because it fits Adventure, Nature & Wildlife, works for a mid-range budget, and suits friend group travel.",70,70,100.0,100,100,100,100,70,95
+Orava Castle,Zilina Region,91.75,"Orava Castle is a strong match because it fits Adventure, Nature & Wildlife, works for a mid-range budget, and suits friend group travel.",100,65,100.0,100,100,100,100,55,90
+Slovak Paradise National Park,Kosice Region,88.25,"Slovak Paradise National Park is a strong match because it fits Adventure, Nature & Wildlife, works for a mid-range budget, and suits friend group travel.",75,50,100.0,100,65,100,100,70,75

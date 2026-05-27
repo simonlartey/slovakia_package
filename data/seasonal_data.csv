@@ -1,0 +1,73 @@
+region,month,temperature_c,rainfall_mm,sunshine_hours,popularity,event
+Banska Bystrica Region,january,0.4,1.9,3.8,50,Deň vzniku Slovenskej republiky; Zjavenie Pána
+Banska Bystrica Region,february,6.0,2.6,4.8,50,Winter and ski season
+Banska Bystrica Region,march,7.4,1.8,7.3,50,Veľkonočný piatok
+Banska Bystrica Region,april,11.0,2.5,10.1,70,Veľkonočný pondelok
+Banska Bystrica Region,may,15.2,2.7,11.6,70,Sviatok práce; Deň víťazstva nad fašizmom
+Banska Bystrica Region,june,18.9,4.8,11.8,85,Summer festivals
+Banska Bystrica Region,july,21.6,2.3,13.2,85,Sviatok svätého Cyrila a svätého Metoda
+Banska Bystrica Region,august,22.5,0.6,11.8,85,Výročie Slovenského národného povstania
+Banska Bystrica Region,september,16.9,4.8,8.2,70,Deň Ústavy Slovenskej republiky; Sedembolestná Panna Mária
+Banska Bystrica Region,october,10.2,1.4,6.6,70,Autumn travel season
+Banska Bystrica Region,november,3.0,1.1,5.2,50,Sviatok Všetkých svätých; Deň boja za slobodu a demokraciu
+Banska Bystrica Region,december,1.7,0.8,3.4,85,Štedrý deň; Prvý sviatok vianočný; Druhý sviatok vianočný
+Bratislava Region,january,1.6,1.7,5.5,50,Deň vzniku Slovenskej republiky; Zjavenie Pána
+Bratislava Region,february,8.3,1.1,5.6,50,Winter and ski season
+Bratislava Region,march,9.5,1.7,7.9,50,Veľkonočný piatok
+Bratislava Region,april,12.9,2.1,10.2,70,Veľkonočný pondelok
+Bratislava Region,may,17.1,2.9,11.4,70,Sviatok práce; Deň víťazstva nad fašizmom
+Bratislava Region,june,20.8,3.1,11.9,85,Summer festivals
+Bratislava Region,july,23.9,1.2,13.1,85,Sviatok svätého Cyrila a svätého Metoda
+Bratislava Region,august,24.4,0.4,12.0,85,Výročie Slovenského národného povstania
+Bratislava Region,september,17.9,6.4,8.3,70,Deň Ústavy Slovenskej republiky; Sedembolestná Panna Mária
+Bratislava Region,october,12.3,1.7,7.1,70,Autumn travel season
+Bratislava Region,november,5.0,0.7,5.4,50,Sviatok Všetkých svätých; Deň boja za slobodu a demokraciu
+Bratislava Region,december,2.6,0.8,4.2,85,Štedrý deň; Prvý sviatok vianočný; Druhý sviatok vianočný
+Kosice Region,january,-0.1,1.6,5.1,50,Deň vzniku Slovenskej republiky; Zjavenie Pána
+Kosice Region,february,6.2,1.4,5.8,50,Winter and ski season
+Kosice Region,march,7.5,1.0,7.1,50,Veľkonočný piatok
+Kosice Region,april,11.8,1.8,10.0,70,Veľkonočný pondelok
+Kosice Region,may,16.1,1.5,12.7,70,Sviatok práce; Deň víťazstva nad fašizmom
+Kosice Region,june,19.9,2.7,12.1,85,Summer festivals
+Kosice Region,july,23.2,1.0,13.4,85,Sviatok svätého Cyrila a svätého Metoda
+Kosice Region,august,23.1,1.2,11.9,85,Výročie Slovenského národného povstania
+Kosice Region,september,17.9,3.1,8.9,70,Deň Ústavy Slovenskej republiky; Sedembolestná Panna Mária
+Kosice Region,october,10.2,1.2,7.4,70,Autumn travel season
+Kosice Region,november,2.5,0.8,4.4,50,Sviatok Všetkých svätých; Deň boja za slobodu a demokraciu
+Kosice Region,december,1.3,0.9,2.4,85,Štedrý deň; Prvý sviatok vianočný; Druhý sviatok vianočný
+Presov Region,january,-4.2,2.5,4.4,50,Deň vzniku Slovenskej republiky; Zjavenie Pána
+Presov Region,february,2.2,2.3,5.0,50,Winter and ski season
+Presov Region,march,3.3,1.7,7.6,50,Veľkonočný piatok
+Presov Region,april,7.2,2.7,9.6,70,Veľkonočný pondelok
+Presov Region,may,11.0,3.0,12.4,70,Sviatok práce; Deň víťazstva nad fašizmom
+Presov Region,june,14.9,6.4,11.5,85,Summer festivals
+Presov Region,july,17.2,3.7,13.0,85,Sviatok svätého Cyrila a svätého Metoda
+Presov Region,august,17.6,2.4,11.3,85,Výročie Slovenského národného povstania
+Presov Region,september,13.1,3.3,8.5,70,Deň Ústavy Slovenskej republiky; Sedembolestná Panna Mária
+Presov Region,october,6.8,1.8,7.2,70,Autumn travel season
+Presov Region,november,0.6,1.0,5.4,50,Sviatok Všetkých svätých; Deň boja za slobodu a demokraciu
+Presov Region,december,-1.2,1.0,4.0,85,Štedrý deň; Prvý sviatok vianočný; Druhý sviatok vianočný
+Trnava Region,january,1.7,1.7,5.4,50,Deň vzniku Slovenskej republiky; Zjavenie Pána
+Trnava Region,february,8.2,1.1,5.9,50,Winter and ski season
+Trnava Region,march,9.6,1.3,8.0,50,Veľkonočný piatok
+Trnava Region,april,13.0,2.2,10.2,70,Veľkonočný pondelok
+Trnava Region,may,17.7,3.8,11.2,70,Sviatok práce; Deň víťazstva nad fašizmom
+Trnava Region,june,21.1,2.6,12.1,85,Summer festivals
+Trnava Region,july,24.6,1.8,13.2,85,Sviatok svätého Cyrila a svätého Metoda
+Trnava Region,august,24.4,0.7,12.3,85,Výročie Slovenského národného povstania
+Trnava Region,september,18.4,4.8,8.5,70,Deň Ústavy Slovenskej republiky; Sedembolestná Panna Mária
+Trnava Region,october,12.6,1.5,7.3,70,Autumn travel season
+Trnava Region,november,4.7,0.7,5.4,50,Sviatok Všetkých svätých; Deň boja za slobodu a demokraciu
+Trnava Region,december,2.2,0.6,3.9,85,Štedrý deň; Prvý sviatok vianočný; Druhý sviatok vianočný
+Zilina Region,january,0.3,3.6,3.2,50,Deň vzniku Slovenskej republiky; Zjavenie Pána
+Zilina Region,february,6.1,2.8,4.0,50,Winter and ski season
+Zilina Region,march,7.4,1.2,8.0,50,Veľkonočný piatok
+Zilina Region,april,10.7,2.6,8.8,70,Veľkonočný pondelok
+Zilina Region,may,15.2,1.9,12.3,70,Sviatok práce; Deň víťazstva nad fašizmom
+Zilina Region,june,18.3,5.1,11.4,85,Summer festivals
+Zilina Region,july,20.9,3.5,13.0,85,Sviatok svätého Cyrila a svätého Metoda
+Zilina Region,august,21.3,2.2,11.6,85,Výročie Slovenského národného povstania
+Zilina Region,september,16.4,4.2,8.4,70,Deň Ústavy Slovenskej republiky; Sedembolestná Panna Mária
+Zilina Region,october,10.2,1.7,6.4,70,Autumn travel season
+Zilina Region,november,3.0,1.2,4.8,50,Sviatok Všetkých svätých; Deň boja za slobodu a demokraciu
+Zilina Region,december,1.7,0.8,3.7,85,Štedrý deň; Prvý sviatok vianočný; Druhý sviatok vianočný

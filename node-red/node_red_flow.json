@@ -1,0 +1,789 @@
+[
+    {
+        "id": "577dea036602ae89",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "650a75d5bc6f2aac",
+        "type": "inject",
+        "z": "577dea036602ae89",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 160,
+        "wires": [
+            [
+                "1d69d134cad058e3"
+            ]
+        ]
+    },
+    {
+        "id": "1d69d134cad058e3",
+        "type": "file in",
+        "z": "577dea036602ae89",
+        "name": "",
+        "filename": "data/match_results.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 310,
+        "y": 160,
+        "wires": [
+            [
+                "0eafbc8d7b9f83b6"
+            ]
+        ]
+    },
+    {
+        "id": "0eafbc8d7b9f83b6",
+        "type": "csv",
+        "z": "577dea036602ae89",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 530,
+        "y": 160,
+        "wires": [
+            [
+                "26e4c21751f2ce9e"
+            ]
+        ]
+    },
+    {
+        "id": "26e4c21751f2ce9e",
+        "type": "function",
+        "z": "577dea036602ae89",
+        "name": "Clean recommendation columns",
+        "func": "let cleaned = msg.payload.map(row => {\n    return {\n        name: row.name,\n        region: row.region,\n        match_score: row.match_score,\n        avg_cost_per_night: row.avg_cost_per_night,\n        airport_travel_time_minutes: row.airport_travel_time_minutes\n    };\n});\n\nmsg.payload = cleaned;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 160,
+        "wires": [
+            [
+                "add3d4642f4b0f4c"
+            ]
+        ]
+    },
+    {
+        "id": "add3d4642f4b0f4c",
+        "type": "ui-table",
+        "z": "577dea036602ae89",
+        "group": "63597769d4d73e31",
+        "name": "Top Recommendations Summary",
+        "label": "Top Recommendations Summary",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 1080,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7687899a1024bef4",
+        "type": "inject",
+        "z": "577dea036602ae89",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 260,
+        "wires": [
+            [
+                "f81d1716551feae2"
+            ]
+        ]
+    },
+    {
+        "id": "f81d1716551feae2",
+        "type": "file in",
+        "z": "577dea036602ae89",
+        "name": "",
+        "filename": "data/category_summary.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 320,
+        "y": 260,
+        "wires": [
+            [
+                "e44bb56a0d611df7"
+            ]
+        ]
+    },
+    {
+        "id": "e44bb56a0d611df7",
+        "type": "csv",
+        "z": "577dea036602ae89",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 570,
+        "y": 260,
+        "wires": [
+            [
+                "ee88507edeeb3a0e"
+            ]
+        ]
+    },
+    {
+        "id": "ee88507edeeb3a0e",
+        "type": "ui-table",
+        "z": "577dea036602ae89",
+        "group": "a28386df1b635ab7",
+        "name": "Attractions by Category",
+        "label": "Attractions by Category",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 790,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "33425f6b6b854fa9",
+        "type": "inject",
+        "z": "577dea036602ae89",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 400,
+        "wires": [
+            [
+                "a2389ee2f3ce7152"
+            ]
+        ]
+    },
+    {
+        "id": "a2389ee2f3ce7152",
+        "type": "file in",
+        "z": "577dea036602ae89",
+        "name": "",
+        "filename": "data/region_review_summary.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 340,
+        "y": 400,
+        "wires": [
+            [
+                "487f962bbbb20a68"
+            ]
+        ]
+    },
+    {
+        "id": "487f962bbbb20a68",
+        "type": "csv",
+        "z": "577dea036602ae89",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 630,
+        "y": 400,
+        "wires": [
+            [
+                "3d5ceb3f29b4a26a"
+            ]
+        ]
+    },
+    {
+        "id": "3d5ceb3f29b4a26a",
+        "type": "ui-table",
+        "z": "577dea036602ae89",
+        "group": "a28386df1b635ab7",
+        "name": "Region Review Summary",
+        "label": "Region Review Summary",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 850,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "796e54088757775c",
+        "type": "inject",
+        "z": "577dea036602ae89",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 520,
+        "wires": [
+            [
+                "ca44053a7e9dcc1d"
+            ]
+        ]
+    },
+    {
+        "id": "ca44053a7e9dcc1d",
+        "type": "file in",
+        "z": "577dea036602ae89",
+        "name": "",
+        "filename": "data/budget_summary.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 320,
+        "y": 520,
+        "wires": [
+            [
+                "fc82641732582dd2"
+            ]
+        ]
+    },
+    {
+        "id": "fc82641732582dd2",
+        "type": "csv",
+        "z": "577dea036602ae89",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 610,
+        "y": 520,
+        "wires": [
+            [
+                "b5b412ce02398f76"
+            ]
+        ]
+    },
+    {
+        "id": "b5b412ce02398f76",
+        "type": "ui-table",
+        "z": "577dea036602ae89",
+        "group": "271e951e463fb732",
+        "name": "Budget Summary",
+        "label": "Budget Summary",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 810,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ec87e0c159e89347",
+        "type": "inject",
+        "z": "577dea036602ae89",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 680,
+        "wires": [
+            [
+                "bfeafcbaae246272"
+            ]
+        ]
+    },
+    {
+        "id": "bfeafcbaae246272",
+        "type": "file in",
+        "z": "577dea036602ae89",
+        "name": "",
+        "filename": "data/must_sees_hidden_gems.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 360,
+        "y": 680,
+        "wires": [
+            [
+                "d54b88a5389fa33f"
+            ]
+        ]
+    },
+    {
+        "id": "d54b88a5389fa33f",
+        "type": "csv",
+        "z": "577dea036602ae89",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 610,
+        "y": 680,
+        "wires": [
+            [
+                "24603dd484faf900"
+            ]
+        ]
+    },
+    {
+        "id": "cf804e88c359d27b",
+        "type": "ui-table",
+        "z": "577dea036602ae89",
+        "group": "46cf4688354950bb",
+        "name": "Must-Sees and Hidden Gems",
+        "label": "Must-Sees and Hidden Gems",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 1110,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "296c30cc859e7ceb",
+        "type": "inject",
+        "z": "577dea036602ae89",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 600,
+        "wires": [
+            [
+                "be5b04ce240d0384"
+            ]
+        ]
+    },
+    {
+        "id": "be5b04ce240d0384",
+        "type": "file in",
+        "z": "577dea036602ae89",
+        "name": "",
+        "filename": "data/seasonal_popularity.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 340,
+        "y": 600,
+        "wires": [
+            [
+                "f2e9aeb878c441ac"
+            ]
+        ]
+    },
+    {
+        "id": "f2e9aeb878c441ac",
+        "type": "csv",
+        "z": "577dea036602ae89",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 610,
+        "y": 600,
+        "wires": [
+            [
+                "7261f57fc467225f"
+            ]
+        ]
+    },
+    {
+        "id": "7261f57fc467225f",
+        "type": "ui-table",
+        "z": "577dea036602ae89",
+        "group": "271e951e463fb732",
+        "name": "Seasonal Popularity by Month",
+        "label": "Seasonal Popularity by Month",
+        "order": 0,
+        "width": "0",
+        "height": "0",
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 850,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "24603dd484faf900",
+        "type": "function",
+        "z": "577dea036602ae89",
+        "name": "Clean highlights columns",
+        "func": "msg.payload = msg.payload.map(row => {\n    return {\n        name: row.name,\n        region: row.region,\n        category: row.category,\n        average_review: row.average_review,\n        popularity: row.popularity,\n        type: row.type\n    };\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 680,
+        "wires": [
+            [
+                "cf804e88c359d27b"
+            ]
+        ]
+    },
+    {
+        "id": "63597769d4d73e31",
+        "type": "ui-group",
+        "name": "Recommendations",
+        "page": "048c4df3182c73a0",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "a28386df1b635ab7",
+        "type": "ui-group",
+        "name": "Attraction Insights",
+        "page": "048c4df3182c73a0",
+        "width": "12",
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "271e951e463fb732",
+        "type": "ui-group",
+        "name": "Travel Planning",
+        "page": "048c4df3182c73a0",
+        "width": "12",
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "46cf4688354950bb",
+        "type": "ui-group",
+        "name": "Highlights",
+        "page": "048c4df3182c73a0",
+        "width": "12",
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "048c4df3182c73a0",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "5ea19a52e4649dd1",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "70cc48045974c9dd",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "5ea19a52e4649dd1",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "70cc48045974c9dd",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "b3e4743dd553b5d3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_10f3c852fd331f316dc574234307da4a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        bottom: 40px;
+        left: 40px;
+        width: 220px;
+        background-color: white;
+        border: 2px solid grey;
+        z-index: 9999;
+        font-size: 14px;
+        padding: 10px;
+    ">
+    <b>Attraction Categories</b><br>
+    
+        <span style="color:blue; font-size:18px;">●</span>
+        Sun & Sea<br>
+        
+        <span style="color:red; font-size:18px;">●</span>
+        Adventure<br>
+        
+        <span style="color:purple; font-size:18px;">●</span>
+        Culture & History<br>
+        
+        <span style="color:green; font-size:18px;">●</span>
+        Nature & Wildlife<br>
+        
+        <span style="color:orange; font-size:18px;">●</span>
+        Citytrip<br>
+        
+        <span style="color:darkred; font-size:18px;">●</span>
+        Gastronomy<br>
+        
+        <span style="color:pink; font-size:18px;">●</span>
+        Wellness & Spa<br>
+        
+        <span style="color:gray; font-size:18px;">●</span>
+        Backpacker/Budget<br>
+        </div>
+    
+    <div style="
+        position: fixed;
+        top: 20px;
+        right: 40px;
+        width: 260px;
+        background-color: white;
+        border: 2px solid grey;
+        z-index: 9999;
+        font-size: 14px;
+        padding: 10px;
+    ">
+    <b>Visible Attractions</b><br>
+    Adventure: 2<br>Nature & Wildlife: 1<br></div>
+    
+            <div class="folium-map" id="map_10f3c852fd331f316dc574234307da4a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_10f3c852fd331f316dc574234307da4a = L.map(
+                "map_10f3c852fd331f316dc574234307da4a",
+                {
+                    center: [48.8, 19.7],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_fc70053e22f602071fd0f20c9d88bff3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fc70053e22f602071fd0f20c9d88bff3.addTo(map_10f3c852fd331f316dc574234307da4a);
+        
+    
+            var marker_1438152c511a09ff76cfbba3fb4c50cc = L.marker(
+                [49.1413, 20.2208],
+                {
+}
+            ).addTo(map_10f3c852fd331f316dc574234307da4a);
+        
+    
+            var icon_8cabf44d7f42d939979b92fa92f3a115 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c60e52398da31874bf8b7507a3decfc1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_00e83e59fb6ed893e0964c9d94efebb9 = $(`<div id="html_00e83e59fb6ed893e0964c9d94efebb9" style="width: 100.0%; height: 100.0%;">     <b>High Tatras</b><br>     <b>Category:</b> Nature & Wildlife<br>     <b>Region:</b> Presov Region<br>     <b>Review:</b> 4.8 / 5<br>     <p>Location : PreÅ¡ovskÃ½ kraj, okres Poprad, VysokÃ© Tatry GPS : N49Â°9'8'' E20Â°4'52'' The oldest of our protected areas, the National Park of Tatras (TANAP) in the north of Slovakia, was founded in 1949. It covers the 
+ high-mountain area of the Tatras and it is the unique protected area of 
+ flora </p>     <a href="https://slovakia.travel/en/national-park-of-high-tatras" target="_blank">More info</a>     </div>`)[0];
+                popup_c60e52398da31874bf8b7507a3decfc1.setContent(html_00e83e59fb6ed893e0964c9d94efebb9);
+            
+        
+
+        marker_1438152c511a09ff76cfbba3fb4c50cc.bindPopup(popup_c60e52398da31874bf8b7507a3decfc1)
+        ;
+
+        
+    
+    
+            marker_1438152c511a09ff76cfbba3fb4c50cc.bindTooltip(
+                `<div>
+                     High Tatras
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1438152c511a09ff76cfbba3fb4c50cc.setIcon(icon_8cabf44d7f42d939979b92fa92f3a115);
+            
+    
+            var marker_baed4bc56586ee3bfe978b8ce0083bb4 = L.marker(
+                [49.1667, 20.2833],
+                {
+}
+            ).addTo(map_10f3c852fd331f316dc574234307da4a);
+        
+    
+            var icon_cf8b7b5f9f59536b0189a91ecaae6884 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_14b13211913895c6ec8026d1923fb6f4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ea7f16ac6443e55866946015e4c127d = $(`<div id="html_4ea7f16ac6443e55866946015e4c127d" style="width: 100.0%; height: 100.0%;">     <b>Tatranska Lomnica</b><br>     <b>Category:</b> Adventure<br>     <b>Region:</b> Presov Region<br>     <b>Review:</b> 4.7 / 5<br>     <p>Location : PreÅ¡ovskÃ½ kraj, okres Poprad, VysokÃ© Tatry GPS : N49Â°9'8'' E20Â°4'52'' The oldest of our protected areas, the National Park of Tatras (TANAP) in the north of Slovakia, was founded in 1949. It covers the 
+ high-mountain area of the Tatras and it is the unique protected area of 
+ flora </p>     <a href="https://slovakia.travel/en/places-to-go/the-best-of-slovakia/tatras" target="_blank">More info</a>     </div>`)[0];
+                popup_14b13211913895c6ec8026d1923fb6f4.setContent(html_4ea7f16ac6443e55866946015e4c127d);
+            
+        
+
+        marker_baed4bc56586ee3bfe978b8ce0083bb4.bindPopup(popup_14b13211913895c6ec8026d1923fb6f4)
+        ;
+
+        
+    
+    
+            marker_baed4bc56586ee3bfe978b8ce0083bb4.bindTooltip(
+                `<div>
+                     Tatranska Lomnica
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_baed4bc56586ee3bfe978b8ce0083bb4.setIcon(icon_cf8b7b5f9f59536b0189a91ecaae6884);
+            
+    
+            var marker_bc097a50ede76c286bf930b627fdf838 = L.marker(
+                [48.9379, 20.4135],
+                {
+}
+            ).addTo(map_10f3c852fd331f316dc574234307da4a);
+        
+    
+            var icon_45febc227561a648a22fe7cc4c539a82 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e9f997b8213d42cf5a7c7979b9c1bc1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7ddae43c2401d27b65bbdfb3733c5e4d = $(`<div id="html_7ddae43c2401d27b65bbdfb3733c5e4d" style="width: 100.0%; height: 100.0%;">     <b>Slovak Paradise National Park</b><br>     <b>Category:</b> Adventure<br>     <b>Region:</b> Kosice Region<br>     <b>Review:</b> 4.8 / 5<br>     <p>The Slovak Republic is a land loaded with unique wooden churches, some of Europe’s best preserved castles, thousands of caves, and relaxing thermal spas. Devin Castle is just one of eight different buildings scattered throughout the Slovak Republic’s capital which belong to the Bratislava City Museu</p>     <a href="https://www.iexplore.com/articles/travel-guides/europe/slovakia/attractions" target="_blank">More info</a>     </div>`)[0];
+                popup_0e9f997b8213d42cf5a7c7979b9c1bc1.setContent(html_7ddae43c2401d27b65bbdfb3733c5e4d);
+            
+        
+
+        marker_bc097a50ede76c286bf930b627fdf838.bindPopup(popup_0e9f997b8213d42cf5a7c7979b9c1bc1)
+        ;
+
+        
+    
+    
+            marker_bc097a50ede76c286bf930b627fdf838.bindTooltip(
+                `<div>
+                     Slovak Paradise National Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bc097a50ede76c286bf930b627fdf838.setIcon(icon_45febc227561a648a22fe7cc4c539a82);
+            
+    
+            var heat_map_19cc94cafb9d7dab1fcb8f54ba52063d = L.heatLayer(
+                [[49.1413, 20.2208, 98.0], [49.1667, 20.2833, 90.0], [48.9379, 20.4135, 88.0]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_19cc94cafb9d7dab1fcb8f54ba52063d.addTo(map_10f3c852fd331f316dc574234307da4a);
+        
+    
+            var layer_control_85c4a4bf82116a4ce6ea114d3f6f6be3_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_fc70053e22f602071fd0f20c9d88bff3,
+                },
+                overlays :  {
+                    "Popularity Heatmap" : heat_map_19cc94cafb9d7dab1fcb8f54ba52063d,
+                },
+            };
+            let layer_control_85c4a4bf82116a4ce6ea114d3f6f6be3 = L.control.layers(
+                layer_control_85c4a4bf82116a4ce6ea114d3f6f6be3_layers.base_layers,
+                layer_control_85c4a4bf82116a4ce6ea114d3f6f6be3_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_10f3c852fd331f316dc574234307da4a);
+
+        
+</script>
+</html>
